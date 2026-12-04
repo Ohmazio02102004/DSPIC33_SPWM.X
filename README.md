@@ -42,7 +42,6 @@ Firmware cho inverter sin sử dụng vi điều khiển **Microchip dsPIC33EP12
 | RB9/RB10 | Chọn dead-time bằng jumper |
 | RB4 | FLT32/Class B fault |
 
-> Gán chân và tên thanh ghi cần đối chiếu trực tiếp với datasheet **DS70000657** và header `p33EP128MC504.h` của MPLAB XC16 trước khi nạp firmware.
 
 ## Cấu trúc dự án
 
@@ -161,22 +160,6 @@ BOOT -> IDLE -> PRECHARGE -> SOFTSTART -> RUN
 - **RUN:** Điều khiển PI và giám sát quá/thấp áp
 - **FAULT:** Tắt PWM, lưu mã lỗi và chờ thử lại hoặc xóa lỗi
 
-## Cấu hình quan trọng trong `main.c`
-
-Các hằng mặc định cần được kiểm tra theo mạch thực tế:
-
-```c
-#define FORCE_FREQ_HZ       50
-#define FORCE_SOFT          1
-#define PWM_PERIOD_TCY      3498u
-#define PWM_CLK_MULT        2u
-#define DT_DEFAULT_NS       1000u
-#define M_MAX_Q15           31130u
-#define VFB_TARGET          1861
-#define IFB_TRIP            806
-#define MB_BAUD             115200UL
-#define MB_UNLOCK_KEY       0xA55Au
-```
 
 ### Hệ thống bảo vệ
 
@@ -187,17 +170,4 @@ Các hằng mặc định cần được kiểm tra theo mạch thực tế:
 - Quá nhiệt: 85.0 °C
 - Sau lỗi, firmware thử lại tối đa 5 lần với khoảng cách 5 giây
 
-## Quy trình thử trên bàn
 
-1. Không kết nối tải hoặc dùng tải thấp.
-2. Kiểm tra sơ đồ và toàn bộ code với datasheet dsPIC33EP128MC504.
-3. Xác nhận `SD`, `PWM1`, `PWM2`, feedback và dead-time bằng oscilloscope.
-4. Kiểm tra clock 140 MHz/FCY 70 MIPS và tần số PWM thực tế.
-5. Kiểm tra ADC feedback ở trạng thái không tải.
-6. Kiểm tra watchdog, reset, fault và trạng thái an toàn.
-7. Bật chế độ mô phỏng trước khi thử Modbus trên phần cứng.
-8. Chỉ tăng điện áp và tải sau khi các bước trên đều ổn.
-
-## Giấy phép
-
-Repository chưa khai báo license. Cần xác nhận giấy phép trước khi sử dụng hoặc phân phối dự án.
