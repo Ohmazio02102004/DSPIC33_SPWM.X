@@ -14,10 +14,7 @@
  *               vòng chính (máy trạng thái 10 ms, PI 50 ms, nhiệt độ 500 ms, LED, Modbus)
  *  An toàn    : SD = 1 và PWM = 0 ngay từ đầu; bẫy (trap) và ngắt lạ cắt PWM rồi reset;
  *               watchdog ~1 s; giám sát xung nhịp (FSCM) nếu USE_FSCM = 1
- *
- *  !!! CHƯA BIÊN DỊCH / CHƯA CHẠY THỬ TRÊN PHẦN CỨNG !!!
- *  Hãy đối chiếu tên thanh ghi và bit cấu hình với datasheet DS70000657 và
- *  file p33EP128MC504.h của XC16 trước khi nạp. Xem README.md.
+ 
  *===========================================================================*/
 
 #include <xc.h>
